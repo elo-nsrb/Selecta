@@ -66,12 +66,6 @@ used only to draw learning curves; every statistic is computed on the raw fold-a
 Notebooks are provided without their outputs, and paths to the input data are written as `/path/to/data_root`, to
 be replaced by the location of the data.
 
-## Data availability
-
-The analyses use individual-level data that cannot be shared in this repository: UK Biobank EHR, proteomics and
-metabolomics (available to approved researchers through the UK Biobank Access Management System) and the
-Stanford mother–infant EHR and newborn-screening metabolite data (restricted access). No patient-level data,
-derived data or experiment outputs are included.
 
 ## Citation
 
