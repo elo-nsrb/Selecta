@@ -1,0 +1,70 @@
+model_name: "ehrmodel"
+manual_seed: 1000
+multi_label: False
+seed: 123
+
+early_stop: True
+save_each_round_model: False
+
+early_stop_params:
+  monitor: "Val/AUPRC"
+  min_delta: 0.00
+  patience: 10
+  verbose: True
+  stopping_threshold: 0.99 # Stop training immediately once the monitored quantity reaches this threshold.
+  mode: "max"
+  check_on_train_epoch_end: False
+model_monitor_params:
+  monitor: "Val/AUPRC"
+  verbose: True
+  save_last: True
+  save_top_k: 1
+  mode: "max"
+  save_weights_only: False
+
+m1: "EHR"
+dataset_params:
+  dataset_name: "ehr"
+  root_dir: "/path/to/data_root/experiments/AL/5folds/data_ehr/"
+  ehr_csv: "/path/to/data_root/experiments/AL/5folds/data_ehr/ehr_proteomics_collection_filter.parquet"
+  task_csv: "/path/to/data_root/experiments/AL/5folds/data_ehr/tasks_proteomics_collection.csv"
+  omics_csv: "/path/to/data_root/experiments/AL/5folds/data_ehrProteomics/proteomics.parquet"
+  split_csv: "/path/to/data_root/experiments/AL/5folds/data_ehr/splits_ehr_5fold.csv"
+  person_id: "person_id"
+  task_cols: "All ischemic heart disease"
+  fold: 0
+  batch_size: 4096
+  drop_last: False
+  num_workers: 8
+
+model_params:
+  n_classes: 2
+  fuse: "concat"
+  ehr_model:
+    input_size: 768
+    layers: [256]
+    output_size: 16
+
+logging_params:
+  save_dir: ""
+
+trainer_params:
+  devices: [0]
+  accelerator: gpu
+  max_epochs: 100
+  min_epochs: 10
+    #limit_val_batches: 0.0
+  check_val_every_n_epoch: 1
+
+exp_params:
+  warm_up_epoch: 10
+  optimizer: "adam"
+  milestones: [20, 30, 40]
+  classifier:
+    lr: 0.001
+    weight_decay: 0.0001
+    betas: [0.95, 0.999]
+  m1_model:
+    lr: 0.001
+    weight_decay: 0.0001
+    betas: [0.95, 0.999]

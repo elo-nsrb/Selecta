@@ -1,0 +1,119 @@
+model_name: omics_cohort
+manual_seed: 1000
+multi_label: false
+pretrained_model_dir: /path/to/data_root/experiments/AL/5folds/cohort_design_ok/test_all_dementia/pretrained_ehr_classifier_only/
+seed: 123
+initial_query_budget: 2
+query_budget: 2
+initialization_strategy: kmeans
+query_strategy_control: random
+query_strategy_case: random
+mini_batch: 1
+early_stop: false
+save_each_round_model: true
+al_params:
+  batch_size: 200
+  minimun_labeled: 10
+  probDelta: 0.1
+  control:
+    max_delta: 1.1
+    leiden_resolution: 0.1
+    leiden_resolution2: 1
+    leiden_resolution4: 10
+    delta_resolution: 0.05
+    probDelta: 0.1
+    initial_delta: 0.2
+  case:
+    max_delta: 1.1
+    delta_resolution: 0.05
+    leiden_resolution2: 1
+    leiden_resolution: 0.1
+    leiden_resolution4: 10
+    initial_delta: 0.7
+    probDelta: 0.3
+m1: EHR
+m2: Omics
+early_stop_params:
+  monitor: AUPRC
+  min_delta: 0.0
+  patience: 100
+  verbose: true
+  stopping_threshold: 0.99
+  mode: max
+  check_on_train_epoch_end: true
+dataset_params:
+  dataset_name: ehrproteomics_raw
+  root_dir: /path/to/data_root/code/SELECTA/data/raw_cache/all_dementia/
+  ehr_csv: /path/to/data_root/code/SELECTA/data/raw_features.parquet
+  task_csv: /path/to/data_root/experiments/AL/5folds/data_ehr/tasks_proteomics_collection.csv
+  omics_csv: /path/to/data_root/experiments/AL/5folds/data_ehrProteomics/proteomics.parquet
+  split_csv: /path/to/data_root/experiments/AL/5folds/data_ehrProteomics/splits_ehrProteomics_5folds.csv
+  person_id: person_id
+  task_cols: All-cause dementia
+  scale: true
+  impute: true
+  fold: 0
+  impute_method: mean
+  batch_size: 8
+  drop_last: false
+  num_workers: 8
+model_params:
+  n_classes: 2
+  fuse: concat
+  ehr_model:
+    input_size: 6317
+    layers: []
+    output_size: 6317
+    input_size_by_fold:
+      1: 6364
+      2: 6310
+      3: 6289
+      4: 6345
+      0: 6317
+  omics_model:
+    input_size: 2923
+    layers:
+    - 32
+    output_size: 16
+  align_model:
+    layers:
+    - 32
+logging_params:
+  save_dir: ''
+trainer_params:
+  devices:
+  - 0
+  accelerator: gpu
+  max_epochs: 45
+  min_epochs: 45
+  limit_val_batches: 0.0
+  check_val_every_n_epoch: 5
+exp_params:
+  warm_up_epoch: 10
+  m1_w: 0.0
+  m2_w: 1.0
+  mm_w: 0.0
+  freeze_ehr: true
+  optimizer: adam
+  milestones:
+  - 20
+  - 30
+  - 40
+  classifier:
+    lr: 0.001
+    weight_decay: 0.0001
+    betas:
+    - 0.95
+    - 0.999
+  m1_model:
+    lr: 0.001
+    weight_decay: 0.0001
+    betas:
+    - 0.95
+    - 0.999
+  m2_model:
+    lr: 0.001
+    weight_decay: 0.0001
+    betas:
+    - 0.95
+    - 0.999
